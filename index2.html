@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volterra Home 2 | Next-Gen E-Mobility & Performance Hub</title>
+  <meta name="description" content="Discover Volterra Gen-II electric mobility with smart telemetry, 3D biomechanical fitting, intelligent battery estimation, and carbon fiber precision engineering.">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Volterra Home 2 | Next-Gen E-Mobility & Performance Hub">
+  <meta property="og:description" content="Explore smart torque vectoring, live range estimation, and biomechanical precision fitting.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Global Header -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="17" stroke="var(--color-accent)" stroke-width="2.5"/>
+          <line x1="20" y1="3" x2="20" y2="37" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <circle cx="20" cy="20" r="6" fill="var(--color-accent)"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">VOLTERRA</span>
+          <span class="brand-desc">ELECTRIC MOBILITY</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index2.html" class="nav-link active">Home 2</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="products.html" class="nav-link">Products</a>
+       
+        <a href="pricing.html" class="nav-link">Pricing</a>
+
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-icon theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">☀️</button>
+        <button class="btn-icon rtl-toggle-btn" onclick="toggleRTL()" aria-label="Toggle RTL">RTL</button>
+        <a href="dashboard.html" class="btn-icon dashboard-btn" aria-label="Dashboard" title="Rider Dashboard">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="2" y="2" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+            <rect x="10.5" y="2" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+            <rect x="2" y="10.5" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+            <rect x="10.5" y="10.5" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+          </svg>
+        </a>
+        <a href="login.html" class="btn btn-primary">LOGIN →</a>
+        
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Off-Canvas Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <a href="index.html" class="brand-logo">
+          <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="17" stroke="var(--color-accent)" stroke-width="2.5"/>
+            <line x1="20" y1="3" x2="20" y2="37" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <circle cx="20" cy="20" r="6" fill="var(--color-accent)"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">VOLTERRA</span>
+            <span class="brand-desc">ELECTRIC MOBILITY</span>
+          </div>
+        </a>
+        <button class="drawer-close" id="drawerCloseBtn" aria-label="Close Menu">&times;</button>
+      </div>
+      <div class="drawer-links">
+        <a href="index.html" class="drawer-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Home</span>
+        </a>
+        <a href="index2.html" class="drawer-link active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          <span>Home 2</span>
+        </a>
+        <a href="about.html" class="drawer-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>About</span>
+        </a>
+        <a href="services.html" class="drawer-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Services</span>
+        </a>
+        <a href="products.html" class="drawer-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h4l2 5v6.5h-2.5M5.5 17.5H15M8.5 17.5l2.5-8h5"/></svg>
+          <span>Products</span>
+        </a>
+        
+        <a href="pricing.html" class="drawer-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Pricing</span>
+        </a>
+        
+        <a href="contact.html" class="drawer-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Contact</span>
+        </a>
+        <a href="login.html" class="btn btn-primary" style="margin-top: 8px; width: 100%; justify-content: center;">LOGIN →</a>
+      </div>
+      <div class="drawer-toggles">
+        <button class="drawer-action-btn theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span class="theme-label">Light</span>
+        </button>
+        <button class="drawer-action-btn rtl-toggle-btn" onclick="toggleRTL()" aria-label="Toggle RTL">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="rtl-label">RTL</span>
+        </button>
+        <a href="dashboard.html" class="drawer-action-btn" aria-label="Dashboard" title="Rider Dashboard">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+            <rect x="2" y="2" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+            <rect x="10.5" y="2" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+            <rect x="2" y="10.5" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+            <rect x="10.5" y="10.5" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- SECTION 01: HERO MODEL SHOWCASE HUB (Unique Layout & Dynamic Model Specs) -->
+    <section class="section hero2-container">
+      <div class="container hero2-grid">
+        <div class="hero2-content">
+          <span class="eyebrow">⚡ NEXT-GEN E-MOBILITY SHOWCASE</span>
+          <h1 class="hero-title" id="hero2ModelTitle">APEX HYPER-COMMUTER</h1>
+          <p class="hero-subtitle">Aerodynamic carbon fiber monocoque frame powered by microsecond torque sensing AI and ultra-high energy density lithium cells.</p>
+          
+          <!-- Interactive Model Selector Buttons -->
+          <div class="model-selector-bar">
+            <button class="model-tab-btn active" data-model="hyper">Apex Hyper</button>
+            <button class="model-tab-btn" data-model="stealth">Urban Stealth</button>
+            <button class="model-tab-btn" data-model="racer">Race Pro</button>
+          </div>
+
+          <!-- Dynamic Live Specs Node Card -->
+          <div class="model-specs-card">
+            <div class="spec-node">
+              <span class="spec-node-val" id="modelSpecSpeed">45 km/h</span>
+              <span class="spec-node-lbl">Top Speed</span>
+            </div>
+            <div class="spec-node">
+              <span class="spec-node-val" id="modelSpecTorque">85 Nm</span>
+              <span class="spec-node-lbl">Peak Torque</span>
+            </div>
+            <div class="spec-node">
+              <span class="spec-node-val" id="modelSpecRange">120 km</span>
+              <span class="spec-node-lbl">Est. Range</span>
+            </div>
+            <div class="spec-node">
+              <span class="spec-node-val" id="modelSpecWeight">18.5 kg</span>
+              <span class="spec-node-lbl">Frame Weight</span>
+            </div>
+          </div>
+
+          <div class="hero-actions" style="margin-top: 24px;">
+            <button class="btn btn-primary" onclick="openAppointmentModal('Hyper-Commuter Fitting')">CONFIGURE & FIT →</button>
+            <a href="products.html" class="btn btn-secondary">VIEW ALL MODELS →</a>
+          </div>
+        </div>
+
+        <div class="hero2-visual-wrap">
+          <img src="assets/images/hero-home2.jpg" alt="Volterra Next Gen E-Bike Showcase">
+          <div class="hero2-live-tag">
+            <span class="pulse-dot"></span>
+            <span>GEN-II TORQUE VECTORING ACTIVE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: BIOMECHANICAL 3D HOTSPOT EXPLORER (Unique Hotspot Interactive Matrix) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">PRECISION FIT LAB</span>
+          <h2 class="section-title">BIOMECHANICAL 3D HOTSPOT EXPLORER</h2>
+          <p class="section-subtitle">Click on any glowing alignment node to examine live joint extension angles, saddle pressure dissipation, and aerodynamic posture optimization.</p>
+        </div>
+
+        <!-- Hotspot Image Frame -->
+        <div class="hotspot-stage">
+          <img src="assets/images/biomechanics-home2.jpg" alt="Biomechanical Bike Fitting Motion Capture">
+
+          <!-- Hotspot Pins -->
+          <div class="hotspot-pin active" style="top: 22%; left: 52%;" data-spot="1" title="Hip & Saddle Angle">
+            <div class="hotspot-ring"></div>
+            <div class="hotspot-core"></div>
+          </div>
+          <div class="hotspot-pin" style="top: 35%; left: 78%;" data-spot="2" title="Handlebar & Reach Drop">
+            <div class="hotspot-ring"></div>
+            <div class="hotspot-core"></div>
+          </div>
+          <div class="hotspot-pin" style="top: 76%; left: 40%;" data-spot="3" title="Pedal Cleat Alignment">
+            <div class="hotspot-ring"></div>
+            <div class="hotspot-core"></div>
+          </div>
+        </div>
+
+        <!-- Hotspot Info Cards Grid -->
+        <div class="hotspot-card-grid">
+          <div class="hotspot-info-card active" id="hotspot-card-1">
+            <div class="hotspot-card-title">
+              <span>Saddle Height & Hip Extension</span>
+              <span class="hotspot-card-badge">145.2° Knee Angle</span>
+            </div>
+            <p class="product-desc">Optimizes hamstring activation and prevents anterior knee strain while maintaining 100% torque output per pedal stroke.</p>
+          </div>
+
+          <div class="hotspot-info-card" id="hotspot-card-2">
+            <div class="hotspot-card-title">
+              <span>Handlebar Reach & Aerodynamic Drop</span>
+              <span class="hotspot-card-badge">58.6° Torso Tilt</span>
+            </div>
+            <p class="product-desc">Balances frontal aerodynamic drag reduction with cervical spinal relief, allowing comfortable endurance riding over 100+ km.</p>
+          </div>
+
+          <div class="hotspot-info-card" id="hotspot-card-3">
+            <div class="hotspot-card-title">
+              <span>Pedal Cleat & Ankle Rotation</span>
+              <span class="hotspot-card-badge">92 RPM Cadence Peak</span>
+            </div>
+            <p class="product-desc">Fine-tunes foot arch contact and pedal spindle offset to maximize cadence efficiency and eliminate foot numbness.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: SMART TELEMETRY & CONNECTIVITY MATRIX (Unique Glassmorphism Grid) -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">CLOUD-CONNECTED RIDE</span>
+          <h2 class="section-title">INTELLIGENT TELEMETRY & FLEET SENSORS</h2>
+          <p class="section-subtitle">Real-time sensor streaming, cloud anti-theft tracking, regenerative energy harvesting, and over-the-air motor calibration.</p>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="telemetry-card">
+            <div class="telemetry-icon">📡</div>
+            <h3 class="telemetry-title">GPS Anti-Theft Sentinel</h3>
+            <p class="telemetry-desc">Triple-constellation satellite tracking with automatic motion alerts, remote motor lockout, and geo-fence alerts on your smartphone.</p>
+            <div class="telemetry-status">
+              <span>Signal: 100% Lock</span>
+              <span style="color: var(--color-accent);">ACTIVE</span>
+            </div>
+          </div>
+
+          <div class="telemetry-card">
+            <div class="telemetry-icon">⚡</div>
+            <h3 class="telemetry-title">Regenerative Braking AI</h3>
+            <p class="telemetry-desc">Harvests kinetic energy during downhill coasts and deceleration, feeding up to +18% charge back into the cell pack.</p>
+            <div class="telemetry-status">
+              <span>Harvest: +18%</span>
+              <span style="color: var(--color-accent);">ONLINE</span>
+            </div>
+          </div>
+
+          <div class="telemetry-card">
+            <div class="telemetry-icon">🧠</div>
+            <h3 class="telemetry-title">Adaptive Torque Vectoring</h3>
+            <p class="telemetry-desc">Microsecond cadence sensors analyze pedal force 1,000 times per second, delivering instant power exactly when you push.</p>
+            <div class="telemetry-status">
+              <span>Latency: &lt; 2ms</span>
+              <span style="color: var(--color-accent);">TUNED</span>
+            </div>
+          </div>
+
+          <div class="telemetry-card">
+            <div class="telemetry-icon">📲</div>
+            <h3 class="telemetry-title">OTA Cellular Diagnostics</h3>
+            <p class="telemetry-desc">Automated battery health monitoring, firmware optimization updates, and instant diagnostic reports sent to your rider portal.</p>
+            <div class="telemetry-status">
+              <span>Health: 99.4%</span>
+              <span style="color: var(--color-accent);">SYNCED</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-xl); text-align: center;">
+          <img src="assets/images/telemetry-home2.jpg" alt="Volterra Handlebar Cockpit Telemetry Display" style="max-height: 420px; width: 100%; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--color-border-strong);">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: INTERACTIVE RANGE & BATTERY CALCULATOR (Unique Real-Time Slider Tool) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="eyebrow">LIVE SIMULATOR ENGINE</span>
+          <h2 class="section-title">INTERACTIVE RANGE & POWER CALCULATOR</h2>
+          <p class="section-subtitle">Adjust total rider weight, power assistance mode, and terrain incline to calculate real-time battery efficiency and cruising range.</p>
+        </div>
+
+        <div class="calculator-wrapper">
+          <!-- Left Column: Sliders & Controls -->
+          <div class="calc-controls-card">
+            <div class="calc-card-header">
+              <span class="calc-card-badge">INPUT PARAMETERS</span>
+              <h3 class="calc-card-title">Configure Ride Profile</h3>
+            </div>
+
+            <div class="calc-controls">
+              <!-- Slider 1: Rider Weight -->
+              <div class="calc-group">
+                <div class="calc-label-row">
+                  <span class="calc-label"><span class="calc-icon">⚖️</span> Rider Payload (Weight)</span>
+                  <span class="calc-val-badge" id="valWeight">75 kg</span>
+                </div>
+                <input type="range" min="50" max="120" value="75" class="range-slider" id="calcWeight">
+                <div class="calc-slider-ticks"><span>50 kg</span><span>85 kg</span><span>120 kg</span></div>
+              </div>
+
+              <!-- Slider 2: Assist Mode -->
+              <div class="calc-group">
+                <div class="calc-label-row">
+                  <span class="calc-label"><span class="calc-icon">⚡</span> Power Assist Mode</span>
+                  <span class="calc-val-badge" id="valMode">TOUR</span>
+                </div>
+                <input type="range" min="0" max="3" value="1" class="range-slider" id="calcMode">
+                <div class="calc-slider-ticks"><span>ECO</span><span>TOUR</span><span>SPORT</span><span>TURBO</span></div>
+              </div>
+
+              <!-- Slider 3: Incline -->
+              <div class="calc-group">
+                <div class="calc-label-row">
+                  <span class="calc-label"><span class="calc-icon">⛰️</span> Terrain Incline / Gradient</span>
+                  <span class="calc-val-badge" id="valIncline">2%</span>
+                </div>
+                <input type="range" min="0" max="15" value="2" class="range-slider" id="calcIncline">
+                <div class="calc-slider-ticks"><span>Flat (0%)</span><span>Moderate (7%)</span><span>Steep (15%)</span></div>
+              </div>
+
+              <button class="btn btn-primary btn-calc-action" onclick="openAppointmentModal('Custom E-Bike Build')">
+                <span>TEST THIS SETUP IN LAB</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual Showcase & Real-Time Results -->
+          <div class="calc-visual-card">
+            <div class="calc-img-wrapper">
+              <img src="assets/images/calculator-home2.jpg" alt="Interactive Range & Battery Calculator Dashboard" class="img-fluid calc-img">
+              <div class="calc-live-overlay">
+                <span class="pulse-dot"></span>
+                <span>TELEMETRY SIMULATOR ACTIVE</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Output Results Box -->
+            <div class="calc-results-display">
+              <span class="calc-est-title">ESTIMATED MAXIMUM RANGE</span>
+              <div class="calc-big-num">
+                <span id="resEstRange">115</span>
+                <span class="calc-unit">KM</span>
+              </div>
+              
+              <div class="calc-breakdown-grid">
+                <div class="breakdown-box">
+                  <span class="breakdown-val" id="resDrainRate">4.2% / 10km</span>
+                  <span class="breakdown-lbl">Battery Drain</span>
+                </div>
+                <div class="breakdown-box">
+                  <span class="breakdown-val" id="resMaxSpeed">38 km/h</span>
+                  <span class="breakdown-lbl">Cruising Speed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: GEN-II TECH VS LEGACY COMPARISON (Unique Comparison Grid) -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="eyebrow">EVOLUTION OF MOBILITY</span>
+          <h2 class="section-title">VOLTERRA GEN-II VS CONVENTIONAL E-BIKES</h2>
+          <p class="section-subtitle">See how our aerospace-grade carbon construction and biomechanical fitting protocol outshine legacy electric bicycles.</p>
+        </div>
+
+        <div class="compare-card-grid">
+          <!-- Volterra Gen-II Card (Left - Matches image left bike) -->
+          <div class="compare-card volterra-card">
+            <div class="compare-card-header">
+              <span class="eyebrow">RECOMMENDED ADVANTAGE</span>
+              <h3 class="compare-title" style="color: var(--color-accent);">Volterra Gen-II Apex</h3>
+              <p class="compare-subtitle" style="color: rgba(242, 240, 234, 0.8);">Precision engineered e-mobility</p>
+            </div>
+            <div class="compare-list">
+              <div class="compare-row"><span class="badge-check">✓</span><span>Monocoque Carbon Fiber Frame (14.8 kg)</span></div>
+              <div class="compare-row"><span class="badge-check">✓</span><span>Dual-Sided Microsecond Torque Sensing AI</span></div>
+              <div class="compare-row"><span class="badge-check">✓</span><span>Seamless Internal High-Density Cells</span></div>
+              <div class="compare-row"><span class="badge-check">✓</span><span>Custom Tailored Ergonomic Cockpit</span></div>
+              <div class="compare-row"><span class="badge-check">✓</span><span>Includes 3D Biomechanical Laser Fitting</span></div>
+            </div>
+          </div>
+
+          <!-- Standard E-Bike Card (Right - Matches image right bike) -->
+          <div class="compare-card">
+            <div class="compare-card-header">
+              <span class="eyebrow" style="color: #E54D42; background: rgba(229,77,66,0.15); border-color: rgba(229,77,66,0.3);">CONVENTIONAL SPEC</span>
+              <h3 class="compare-title">Conventional E-Bike</h3>
+              <p class="compare-subtitle">Generic mass-produced urban bikes</p>
+            </div>
+            <div class="compare-list">
+              <div class="compare-row"><span class="badge-cross">✕</span><span>Heavy Aluminium Alloy Frame (26+ kg)</span></div>
+              <div class="compare-row"><span class="badge-cross">✕</span><span>Basic Cadence Sensor (Laggy 1-2s response)</span></div>
+              <div class="compare-row"><span class="badge-cross">✕</span><span>Bulky External Battery Pack</span></div>
+              <div class="compare-row"><span class="badge-cross">✕</span><span>Standard One-Size Geometry</span></div>
+              <div class="compare-row"><span class="badge-cross">✕</span><span>No Biomechanical Rider Fitting</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full Width Visual Showcase Frame -->
+        <div class="compare-hero-visual">
+          <img src="assets/images/comparison-home2.jpg" alt="Volterra Gen-II Engineering Comparison Visual" class="img-fluid compare-showcase-img">
+          <div class="compare-visual-overlay">
+            <span class="pulse-dot"></span>
+            <span>SIDE-BY-SIDE ENGINEERING MATRIX & TORQUE BENCHMARK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: RIDER STORIES & TELEMETRY JOURNAL (Unique Verified Testimonials) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="eyebrow">VERIFIED TELEMETRY REPORTS</span>
+          <h2 class="section-title">REAL RIDER TESTIMONIALS & RIDE DATA</h2>
+          <p class="section-subtitle">Read how precision fitting and responsive torque assist transformed daily commutes and long distance endurance rides.</p>
+        </div>
+
+        <div class="stories-grid">
+          <!-- Story Card 1 -->
+          <div class="story-card-item">
+            <div class="story-card-header">
+              <span class="story-verified-tag">✓ VERIFIED RIDER REPORT</span>
+              <p class="story-quote">"The 3D bike fit eliminated my chronic lower back stiffness on my 22 km daily commute. Cruising uphill at 35 km/h feels completely effortless."</p>
+            </div>
+            
+            <div class="story-metrics-grid">
+              <div>
+                <div class="story-metric-val">+32%</div>
+                <div class="story-metric-lbl">Watt Output</div>
+              </div>
+              <div>
+                <div class="story-metric-val">-45%</div>
+                <div class="story-metric-lbl">Knee Strain</div>
+              </div>
+              <div>
+                <div class="story-metric-val">4,800</div>
+                <div class="story-metric-lbl">Total Km</div>
+              </div>
+            </div>
+
+            <!-- Featured Showcase Image Frame -->
+            <div class="story-showcase-frame">
+              <img src="assets/images/apex-showcase-home2.png" alt="Elena Rostova Rider (Hero Rider)" class="story-showcase-img">
+            </div>
+
+            <div class="story-author">
+              <div class="story-avatar-initials">ER</div>
+              <div>
+                <div class="story-name">Elena Rostova</div>
+                <div class="story-role">Daily Urban Commuter • Volterra City X</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Story Card 2 -->
+          <div class="story-card-item">
+            <div class="story-card-header">
+              <span class="story-verified-tag">✓ VERIFIED RIDER REPORT</span>
+              <p class="story-quote">"I completed a 130 km alpine Gran Fondo on a single charge with 22% battery left. The motor assistance feels like natural super-human leg power!"</p>
+            </div>
+            
+            <div class="story-metrics-grid">
+              <div>
+                <div class="story-metric-val">130 km</div>
+                <div class="story-metric-lbl">Single Charge</div>
+              </div>
+              <div>
+                <div class="story-metric-val">85 Nm</div>
+                <div class="story-metric-lbl">Peak Torque</div>
+              </div>
+              <div>
+                <div class="story-metric-val">14.8 kg</div>
+                <div class="story-metric-lbl">Bike Weight</div>
+              </div>
+            </div>
+
+            <!-- Featured Showcase Image Frame -->
+            <div class="story-showcase-frame">
+              <img src="assets/images/testimonials-home2.jpg" alt="Marcus Vance Rider" class="story-showcase-img">
+            </div>
+
+            <div class="story-author">
+              <div class="story-avatar-initials">MV</div>
+              <div>
+                <div class="story-name">Marcus Vance</div>
+                <div class="story-role">Endurance Cyclist • Volterra Race Pro</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom: 16px; text-decoration: none;">
+            <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="17" stroke="var(--color-accent)" stroke-width="2.5"/>
+              <line x1="20" y1="3" x2="20" y2="37" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
+              <circle cx="20" cy="20" r="6" fill="var(--color-accent)"/>
+            </svg>
+            <div class="brand-text">
+              <span class="brand-name">VOLTERRA</span>
+              <span class="brand-desc">ELECTRIC MOBILITY</span>
+            </div>
+          </a>
+          <p style="font-size: 0.875rem; color: var(--color-text-muted); max-width: 280px; line-height: 1.6;">Precision electric mobility retail, biomechanical rider fitting, and sports performance lab.</p>
+
+          <!-- Social Icons -->
+          <div class="footer-socials">
+            <!-- Instagram -->
+            <a href="#" class="footer-social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" class="footer-social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <!-- X (formerly Twitter) -->
+            <a href="#" class="footer-social-link" aria-label="X">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="footer-social-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+                <polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" fill="currentColor"/>
+              </svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="footer-social-link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+
+        <div>
+          <h4 class="footer-title">EXPLORE</h4>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="services.html">Services</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">RIDER</h4>
+          <div class="footer-links">
+            <a href="#" onclick="openAppointmentModal(); return false;">Book a Fitting</a>
+            <a href="login.html">Rider Portal</a>
+            <a href="about.html">About Volterra</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">SUPPORT</h4>
+          <div class="footer-links">
+            <a href="contact.html">Contact Us</a>
+            <a href="pricing.html">FAQ</a>
+            <a href="#">Privacy Policy</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">GET RIDING NOTES</h4>
+          <p style="font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: 12px;">Receive biomechanics tips and e-bike technical releases.</p>
+          <div style="display: flex; gap: 8px;">
+            <input type="email" placeholder="Email Address" class="form-control" style="padding: 8px 12px; font-size: 0.875rem;">
+            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;" onclick="showToast('Subscribed to Volterra Riding Notes!')">SUBSCRIBE →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Volterra. All rights reserved.</span>
+        <a href="#" class="footer-tc-link">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reusable Global Appointment Modal -->
+  <div class="modal-backdrop" id="appointmentModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeAllModals()">&times;</button>
+      <div class="section-header" style="margin-bottom: 24px;">
+        <span class="eyebrow">RESERVE YOUR SESSION</span>
+        <h3 class="section-title" style="font-size: 1.75rem;">BOOK BIOMECHANICAL FITTING</h3>
+        <p class="section-subtitle" style="font-size: 0.9rem;">Select your service and preferred date. Our master fit technicians will analyze your posture and riding goals.</p>
+      </div>
+
+      <form id="appointmentForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-control" id="apptName" placeholder="Alex Morgan" required>
+            <span class="form-error">Name is required</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-control" id="apptEmail" placeholder="alex@example.com" required>
+            <span class="form-error">Valid email is required</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Fitting Service *</label>
+          <select class="form-control" id="modalServiceSelect" required>
+            <option value="">Select Service...</option>
+            <option value="Precision Bike Fitting">Precision Bike Fitting ($250)</option>
+            <option value="Gait & Footprint Analysis">Gait &amp; Footprint Analysis ($180)</option>
+            <option value="Rider Performance Testing">Rider Performance Testing ($320)</option>
+            <option value="Position Assessment">Position Assessment ($150)</option>
+            <option value="Hyper-Commuter Fitting">Hyper-Commuter Fitting</option>
+            <option value="E-Bike Fitting">E-Bike Fitting Protocol</option>
+          </select>
+          <span class="form-error">Please select a service</span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Preferred Date *</label>
+            <input type="date" class="form-control" id="apptDate" required>
+            <span class="form-error">Date is required</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Preferred Time *</label>
+            <select class="form-control" id="apptTime" required>
+              <option value="">Select Time Slot...</option>
+              <option value="09:00 AM">09:00 AM</option>
+              <option value="11:30 AM">11:30 AM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="04:30 PM">04:30 PM</option>
+            </select>
+            <span class="form-error">Time slot is required</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Notes / Riding Goals</label>
+          <textarea class="form-control" id="modalNotes" rows="3" placeholder="Tell us about your bike model, current discomfort, or performance goals..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 12px;">CONFIRM APPOINTMENT REQUEST →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+    <!-- Floating Back to Top Button -->
+  <button class="back-to-top" id="backToTopBtn" aria-label="Back to Top" title="Back to Top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

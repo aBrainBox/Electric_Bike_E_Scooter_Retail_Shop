@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bike Fitting & Rider Performance Services | Volterra</title>
+  <meta name="description" content="Specialized bike fitting, gait pressure analysis, and rider performance testing for electric bike and e-scooter riders.">
+  
+  <meta property="og:title" content="Bike Fitting & Rider Performance Services | Volterra">
+  <meta property="og:description" content="Measure. Analyze. Adjust. Ride. Professional sports science biomechanics fitting.">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Global Header -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="17" stroke="var(--color-accent)" stroke-width="2.5"/>
+          <line x1="20" y1="3" x2="20" y2="37" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <circle cx="20" cy="20" r="6" fill="var(--color-accent)"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">VOLTERRA</span>
+          <span class="brand-desc">ELECTRIC MOBILITY</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="index2.html" class="nav-link">Home 2</a>
+        <a href="about.html" class="nav-link">About</a>
+           <a href="services.html" class="nav-link active">Services</a>
+        <a href="products.html" class="nav-link">Products</a>
+     
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-icon theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">☀️</button>
+        <button class="btn-icon rtl-toggle-btn" onclick="toggleRTL()" aria-label="Toggle RTL">RTL</button>
+        <a href="dashboard.html" class="btn-icon dashboard-btn" aria-label="Dashboard" title="Rider Dashboard">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <rect x="2" y="2" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+            <rect x="10.5" y="2" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+            <rect x="2" y="10.5" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+            <rect x="10.5" y="10.5" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+          </svg>
+        </a>
+        <a href="login.html" class="btn btn-primary">LOGIN →</a>
+        
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Open Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Off-Canvas Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-content">
+      <div class="drawer-header">
+        <a href="index.html" class="brand-logo">
+          <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="17" stroke="var(--color-accent)" stroke-width="2.5"/>
+            <line x1="20" y1="3" x2="20" y2="37" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <circle cx="20" cy="20" r="6" fill="var(--color-accent)"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-name">VOLTERRA</span>
+            <span class="brand-desc">ELECTRIC MOBILITY</span>
+          </div>
+        </a>
+        <button class="drawer-close" id="drawerCloseBtn" aria-label="Close Menu">&times;</button>
+      </div>
+      <div class="drawer-links">
+        <a href="index.html" class="drawer-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Home</span>
+        </a>
+        <a href="index2.html" class="drawer-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          <span>Home 2</span>
+        </a>
+
+        <a href="about.html" class="drawer-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>About</span>
+        </a>
+        <a href="services.html" class="drawer-link active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Services</span>
+        </a>
+        <a href="products.html" class="drawer-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h4l2 5v6.5h-2.5M5.5 17.5H15M8.5 17.5l2.5-8h5"/></svg>
+          <span>Products</span>
+        </a>
+        
+        <a href="pricing.html" class="drawer-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Pricing</span>
+        </a>
+        
+        <a href="contact.html" class="drawer-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span>Contact</span>
+        </a>
+        <a href="login.html" class="btn btn-primary" style="margin-top: 8px; width: 100%; justify-content: center;">LOGIN →</a>
+      </div>
+      <div class="drawer-toggles">
+        <button class="drawer-action-btn theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle Theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span class="theme-label">Light</span>
+        </button>
+        <button class="drawer-action-btn rtl-toggle-btn" onclick="toggleRTL()" aria-label="Toggle RTL">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span class="rtl-label">RTL</span>
+        </button>
+        <a href="dashboard.html" class="drawer-action-btn" aria-label="Dashboard" title="Rider Dashboard">
+          <svg width="16" height="16" viewBox="0 0 18 18" fill="none">
+            <rect x="2" y="2" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+            <rect x="10.5" y="2" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+            <rect x="2" y="10.5" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+            <rect x="10.5" y="10.5" width="5.5" height="5.5" rx="1.5" fill="currentColor"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- SERVICES SECTION 01 — HERO -->
+    <section class="page-hero">
+      <div class="container text-center">
+        <span class="eyebrow">RIDER PERFORMANCE LAB</span>
+        <h1 class="section-title">PRECISION FITTING FOR BETTER RIDING.</h1>
+        <p class="section-subtitle">Measure. Analyze. Adjust. Ride.</p>
+        <p class="hero-note">*Sample session duration and physiological profiling metrics.</p>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION 02 — SERVICE EXPLORER -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="eyebrow">INTERACTIVE SELECTOR</span>
+          <h2 class="section-title">EXPLORE OUR SERVICES</h2>
+          <p class="section-subtitle">Click any lab service below to examine session duration, physiological outcomes, and biomechanical calibration targets.</p>
+        </div>
+
+        <div class="service-explorer">
+          <div class="service-selector-list">
+            <div class="service-select-item active" data-service="fitting">
+              <div class="service-item-num">01</div>
+              <div class="service-item-info">
+                <div class="service-item-title">BIKE FITTING</div>
+                <p class="service-item-sub">Laser biomechanical position calibration.</p>
+              </div>
+            </div>
+
+            <div class="service-select-item" data-service="gait">
+              <div class="service-item-num">02</div>
+              <div class="service-item-info">
+                <div class="service-item-title">GAIT ANALYSIS</div>
+                <p class="service-item-sub">Cleat pressure mapping &amp; arch support.</p>
+              </div>
+            </div>
+
+            <div class="service-select-item" data-service="performance">
+              <div class="service-item-num">03</div>
+              <div class="service-item-info">
+                <div class="service-item-title">PERFORMANCE TESTING</div>
+                <p class="service-item-sub">Ergometer power profiling &amp; cadence zones.</p>
+              </div>
+            </div>
+
+            <div class="service-select-item" data-service="position">
+              <div class="service-item-num">04</div>
+              <div class="service-item-info">
+                <div class="service-item-title">POSITION ASSESSMENT</div>
+                <p class="service-item-sub">Aerodynamic flexibility screening.</p>
+              </div>
+            </div>
+
+            <div class="service-select-item" data-service="followup">
+              <div class="service-item-num">05</div>
+              <div class="service-item-info">
+                <div class="service-item-title">FOLLOW-UP ADJUSTMENT</div>
+                <p class="service-item-sub">Post-mileage checkup &amp; component fine-tuning.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-detail-card">
+            <div class="service-detail-img-wrapper">
+              <img id="serviceDetailImage" src="assets/images/motion-analysis-step.png" alt="Biomechanical Bike Fitting &amp; Rider Performance Service" class="img-fluid service-detail-img">
+              <div class="service-live-overlay">
+                <span class="pulse-dot"></span>
+                <span>LAB DIAGNOSTIC ACTIVE</span>
+              </div>
+            </div>
+
+            <div class="service-detail-body">
+              <div class="service-detail-header">
+                <span class="service-badge">LAB SERVICE SPECIFICATION</span>
+                <h3 id="serviceDetailTitle" class="service-detail-title">Precision Bike Fitting</h3>
+                <p id="serviceDetailDesc" class="service-detail-desc">Full biomechanical assessment adjusting saddle height, fore/aft, reach, handlebar drop, and cleat positioning for peak power and comfort.</p>
+              </div>
+
+              <div class="service-key-highlights">
+                <h4 class="highlights-title">KEY DIAGNOSTIC TARGETS</h4>
+                <div class="highlights-grid" id="serviceHighlights">
+                  <span class="highlight-pill">✓ Laser Motion Tracking</span>
+                  <span class="highlight-pill">✓ Hamstring Flex Angle</span>
+                  <span class="highlight-pill">✓ Saddle Pressure Map</span>
+                  <span class="highlight-pill">✓ Pedal Axis Alignment</span>
+                </div>
+              </div>
+
+              <div class="service-detail-footer-row">
+                <div class="service-specs-mini">
+                  <div class="mini-spec">
+                    <span class="mini-spec-lbl">Session Duration</span>
+                    <span class="mini-spec-val" id="serviceDuration">90 Minutes</span>
+                  </div>
+                  <div class="mini-spec">
+                    <span class="mini-spec-lbl">Outcome Report</span>
+                    <span class="mini-spec-val" id="serviceOutcome">Rider PDF History</span>
+                  </div>
+                </div>
+
+                <div class="service-action-box">
+                  <button class="btn btn-primary btn-service-action" id="serviceBookBtn" onclick="openAppointmentModal('Precision Bike Fitting')">
+                    <span>BOOK THIS SERVICE</span>
+                    <span>→</span>
+                  </button>
+                  <span class="service-guarantee-note">⚡ 100% Fit &amp; Wattage Guarantee</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION 03 — FITTING PROCESS -->
+    <section class="section section-dark">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="eyebrow">METHODOLOGY</span>
+          <h2 class="section-title">THE 6-STEP FITTING PROCESS</h2>
+          <p class="section-subtitle">A methodical engineering approach from initial interview to follow-up validation.</p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-card">
+            <span class="process-step-num">01</span>
+            <h4 class="process-card-title">CONSULT</h4>
+            <p class="process-card-desc">Review riding goals, history, injury zones, and current e-bike setup.</p>
+          </div>
+
+          <div class="process-card">
+            <span class="process-step-num">02</span>
+            <h4 class="process-card-title">MEASURE</h4>
+            <p class="process-card-desc">Laser limb length, foot arch, pelvic tilt, and flexibility mapping.</p>
+          </div>
+
+          <div class="process-card">
+            <span class="process-step-num">03</span>
+            <h4 class="process-card-title">ANALYZE</h4>
+            <p class="process-card-desc">High-speed video tracking of knee trajectory and spinal curvature.</p>
+          </div>
+
+          <div class="process-card">
+            <span class="process-step-num">04</span>
+            <h4 class="process-card-title">CALIBRATE</h4>
+            <p class="process-card-desc">Millimeter stem, saddle height, and cleat wedge modifications.</p>
+          </div>
+
+          <div class="process-card">
+            <span class="process-step-num">05</span>
+            <h4 class="process-card-title">VERIFY</h4>
+            <p class="process-card-desc">Ergometer power test confirming wattage gain &amp; comfort state.</p>
+          </div>
+
+          <div class="process-card">
+            <span class="process-step-num">06</span>
+            <h4 class="process-card-title">FOLLOW-UP</h4>
+            <p class="process-card-desc">30-day road mileage checkup fine-tuning final adjustments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION 04 — MEASUREMENT VISUALIZATION -->
+    <section class="section">
+      <div class="container grid-2">
+        <div>
+          <span class="eyebrow">BIOMECHANICAL TARGETS</span>
+          <h2 class="section-title">FIVE KEY FITTING ZONES</h2>
+          <p class="section-subtitle" style="margin-bottom: var(--space-lg);">We evaluate every point of contact between rider and e-bike machine to prevent numbness and maximize wattage.</p>
+
+          <div class="spec-list">
+            <div class="spec-item"><span>01 Saddle Height</span><span>Hamstring &amp; Knee Flex Angle (35°-40°)</span></div>
+            <div class="spec-item"><span>02 Reach &amp; Extension</span><span>Torso-to-Arm 90° Ergonomic Neutral</span></div>
+            <div class="spec-item"><span>03 Handlebar Drop</span><span>Aerodynamic Drag &amp; Neck Relief</span></div>
+            <div class="spec-item"><span>04 Knee Alignment</span><span>Laser Vertical Tracking over Pedal Axis</span></div>
+            <div class="spec-item"><span>05 Foot Position</span><span>Metatarsal Cleat Wedging &amp; Arch Support</span></div>
+          </div>
+        </div>
+
+        <div class="fitting-visual-container">
+          <img src="assets/images/bike-fitting.webp" alt="Rider Measurement Visualization (Bike Fitting)" class="img-fluid">
+          <!-- Illustrative UI Overlay -->
+          <div class="measurement-overlay-line" style="top: 25%; left: 15%; width: 60%; height: 2px;"></div>
+          <div class="measurement-overlay-line" style="top: 25%; left: 75%; width: 2px; height: 50%;"></div>
+          <div class="overlay-dot" style="top: 25%; left: 15%;"></div>
+          <div class="overlay-dot" style="top: 25%; left: 75%;"></div>
+          <div class="overlay-dot" style="top: 75%; left: 75%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION 05 — CTA -->
+    <section class="section section-dark">
+      <div class="container text-center">
+        <div class="take-next-step-card">
+          <span class="eyebrow">TAKE THE NEXT STEP</span>
+          <h2 class="section-title">READY TO GET FITTED &amp; ELEVATE YOUR RIDE?</h2>
+          <p class="section-subtitle">Book your initial baseline consultation or complete performance fitting session today.</p>
+          
+          <div class="take-step-features">
+            <span class="advice-feature-tag"><span>✓</span> 90-Min Precision Calibration</span>
+            <span class="advice-feature-tag"><span>✓</span> PDF Biomechanics Report</span>
+            <span class="advice-feature-tag"><span>✓</span> 30-Day Free Follow-Up</span>
+          </div>
+
+          <div class="take-step-actions">
+            <button class="btn btn-primary" onclick="openAppointmentModal('Performance Bike Fitting')">BOOK A FITTING SESSION →</button>
+            <a href="pricing.html" class="btn btn-secondary">VIEW PRICING PACKAGES →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom: 16px; text-decoration: none;">
+            <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="17" stroke="var(--color-accent)" stroke-width="2.5"/>
+              <line x1="20" y1="3" x2="20" y2="37" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
+              <circle cx="20" cy="20" r="6" fill="var(--color-accent)"/>
+            </svg>
+            <div class="brand-text">
+              <span class="brand-name">VOLTERRA</span>
+              <span class="brand-desc">ELECTRIC MOBILITY</span>
+            </div>
+          </a>
+          <p style="font-size: 0.875rem; color: var(--color-text-muted); max-width: 280px; line-height: 1.6;">Precision electric mobility retail, biomechanical rider fitting, and sports performance lab.</p>
+
+          <!-- Social Icons -->
+          <div class="footer-socials">
+            <!-- Instagram -->
+            <a href="#" class="footer-social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" class="footer-social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <!-- X (formerly Twitter) -->
+            <a href="#" class="footer-social-link" aria-label="X">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="footer-social-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
+                <polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" fill="currentColor"/>
+              </svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="footer-social-link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">EXPLORE</h4>
+          <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="services.html">Services</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">RIDER</h4>
+          <div class="footer-links">
+            <a href="#" onclick="openAppointmentModal(); return false;">Book a Fitting</a>
+            <a href="login.html">Rider Portal</a>
+            <a href="about.html">About Volterra</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">SUPPORT</h4>
+          <div class="footer-links">
+            <a href="contact.html">Contact Us</a>
+            <a href="pricing.html">FAQ</a>
+            <a href="#">Privacy Policy</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">GET RIDING NOTES</h4>
+          <p style="font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: 12px;">Receive biomechanics tips and e-bike technical releases.</p>
+          <div style="display: flex; gap: 8px;">
+            <input type="email" placeholder="Email Address" class="form-control" style="padding: 8px 12px; font-size: 0.875rem;">
+            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;" onclick="showToast('Subscribed to Volterra Riding Notes!')">SUBSCRIBE →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Volterra. All rights reserved.</span>
+        <a href="#" class="footer-tc-link">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reusable Appointment Modal -->
+  <div class="modal-backdrop" id="appointmentModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeAllModals()">&times;</button>
+      <span class="eyebrow">BOOK SESSION</span>
+      <h3 class="section-title" style="font-size: 1.75rem; margin-bottom: 8px;">SCHEDULE YOUR FITTING</h3>
+      <p style="color: var(--color-text-muted); margin-bottom: 24px;">Select your preferred service session, date, and time.</p>
+
+      <form id="appointmentForm">
+        <div class="form-group">
+          <label class="form-label" for="apptName">Full Name *</label>
+          <input type="text" id="apptName" class="form-control" placeholder="Alex Morgan" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="apptEmail">Email Address *</label>
+            <input type="email" id="apptEmail" class="form-control" placeholder="alex@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="apptPhone">Phone Number</label>
+            <input type="tel" id="apptPhone" class="form-control" placeholder="+1 (555) 019-2834">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="modalServiceSelect">Service Required *</label>
+          <select id="modalServiceSelect" class="form-control" required>
+            <option value="">Select Service...</option>
+            <option value="Bike Fitting">Precision Bike Fitting</option>
+            <option value="Gait Analysis">Gait & Footprint Analysis</option>
+            <option value="Performance Testing">Rider Performance Testing</option>
+            <option value="Position Assessment">Position Assessment</option>
+            <option value="Follow-Up Adjustment">Follow-Up Adjustment</option>
+            <option value="E-Bike Fitting">E-Bike Fitting</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="apptDate">Preferred Date *</label>
+            <input type="date" id="apptDate" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="apptTime">Preferred Time *</label>
+            <select id="apptTime" class="form-control" required>
+              <option value="">Select Time...</option>
+              <option value="09:00 AM">09:00 AM</option>
+              <option value="11:30 AM">11:30 AM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="04:30 PM">04:30 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="modalNotes">Riding Goals / Notes</label>
+          <textarea id="modalNotes" class="form-control" rows="3" placeholder="Describe comfort issues, current bike model, or performance targets..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">REQUEST APPOINTMENT →</button>
+      </form>
+    </div>
+  </div>
+
+    <!-- Floating Back to Top Button -->
+  <button class="back-to-top" id="backToTopBtn" aria-label="Back to Top" title="Back to Top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+/* ==========================================================================
+   VOLTERRA — RIDER PORTAL DASHBOARD
+   Dashboard Specific Stylesheet (assets/css/dashboard.css)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-primary: #111315;
+  --color-secondary: #F2F0EA;
+  --color-accent: #B8E34B;
+
+  --color-bg: #0B0C0E;
+  --color-text: #F2F0EA;
+  --color-text-muted: rgba(242, 240, 234, 0.6);
+  --color-surface: #15171A;
+  --color-surface-elevated: #1F2226;
+  --color-border: rgba(242, 240, 234, 0.1);
+  --color-border-strong: rgba(242, 240, 234, 0.2);
+
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --sidebar-width: 260px;
+  --topbar-height: 70px;
+
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+  --color-bg: #F4F3EF;
+  --color-text: #111315;
+  --color-text-muted: rgba(17, 19, 21, 0.65);
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #EFECE6;
+  --color-border: rgba(17, 19, 21, 0.12);
+  --color-border-strong: rgba(17, 19, 21, 0.25);
+  --color-accent: #558E00;
+  --color-accent-hover: #477700;
+  --color-accent-subtle: rgba(85, 142, 0, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding-top: 0 !important;
+  margin: 0 !important;
+}
+
+.dashboard-app {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* --- Dashboard Sidebar --- */
+.dashboard-sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--color-primary);
+  border-inline-end: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  z-index: 1100;
+  transition: transform var(--transition-normal);
+}
+
+.sidebar-header {
+  height: var(--topbar-height);
+  padding-inline: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar-brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #F2F0EA;
+}
+
+.sidebar-brand-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+
+.sidebar-nav {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.nav-item-link,
+.nav-item-link:hover,
+.nav-item-link:visited,
+.nav-item-link:active,
+.nav-item-link:focus {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(242, 240, 234, 0.7);
+  transition: all var(--transition-fast);
+  text-decoration: none !important;
+  border: none !important;
+  border-bottom: none !important;
+  outline: none !important;
+  white-space: nowrap;
+}
+
+.nav-item-link span {
+  text-decoration: none !important;
+  border: none !important;
+  border-bottom: none !important;
+  display: inline-block;
+}
+
+.nav-item-link:hover {
+  color: #F2F0EA;
+  background-color: rgba(242, 240, 234, 0.05);
+  text-decoration: none !important;
+}
+
+.nav-item-link.active {
+  color: var(--color-primary);
+  background-color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.sidebar-footer {
+  padding: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.signout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  color: #E54D42;
+  border: 1px solid rgba(229, 77, 66, 0.2);
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none !important;
+}
+
+.signout-btn:hover {
+  background-color: rgba(229, 77, 66, 0.1);
+}
+
+/* --- Main Layout Frame --- */
+.dashboard-main {
+  flex-grow: 1;
+  margin-inline-start: var(--sidebar-width);
+  padding-top: var(--topbar-height);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  position: relative;
+}
+
+/* --- Dashboard Topbar (Fixed Top Navbar) --- */
+.dashboard-topbar {
+  height: var(--topbar-height);
+  padding-inline: 32px;
+  background-color: var(--color-surface);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  inset-inline-start: var(--sidebar-width);
+  inset-inline-end: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.topbar-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-icon {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  background: var(--color-surface-elevated);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-icon.dash-theme-btn {
+  font-size: 1.15rem;
+}
+
+.btn-icon:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.rider-profile-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline-start: 16px;
+  border-inline-start: 1px solid var(--color-border);
+}
+
+.rider-profile-badge img,
+.avatar-img {
+  width: 42px;
+  height: 42px;
+  max-width: 42px;
+  max-height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-accent);
+  flex-shrink: 0;
+}
+
+.rider-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.rider-name {
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.rider-id {
+  font-size: 0.725rem;
+  color: var(--color-text-muted);
+}
+
+/* --- Content Views Router --- */
+.dashboard-content {
+  padding: 32px;
+  max-width: 1400px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.dashboard-view {
+  display: none;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dashboard-view.active {
+  display: flex;
+}
+
+/* --- KPI Cards & Widgets --- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.kpi-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kpi-card-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.kpi-card-value {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.kpi-card-sub {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* --- Panels & Section Cards --- */
+.panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.panel-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* --- Measurement History Comparison Bars --- */
+.measurement-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.measurement-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.measurement-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.measurement-track {
+  height: 8px;
+  background: var(--color-surface-elevated);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.measurement-fill {
+  height: 100%;
+  background-color: var(--color-accent);
+}
+
+/* --- Data Tables --- */
+.table-responsive {
+  overflow-x: auto;
+}
+
+.dash-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.dash-table th, .dash-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.dash-table th {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-elevated);
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-confirmed, .status-completed, .status-paid {
+  background-color: var(--color-eyebrow-bg, rgba(184, 227, 75, 0.22));
+  color: var(--color-eyebrow-text, #1F3F00);
+  border: 1px solid var(--color-eyebrow-border, rgba(90, 150, 10, 0.35));
+  font-weight: 700;
+}
+
+.status-pending {
+  background-color: rgba(255, 180, 0, 0.15);
+  color: #FFB400;
+  border: 1px solid rgba(255, 180, 0, 0.3);
+}
+
+.status-cancelled {
+  background-color: rgba(229, 77, 66, 0.15);
+  color: #E54D42;
+  border: 1px solid rgba(229, 77, 66, 0.3);
+}
+
+/* --- Mobile Toggle Button --- */
+.dash-hamburger {
+  display: none;
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  padding: 8px;
+  border-radius: var(--radius-sm);
+}
+
+/* --- RTL Dashboard Specifics --- */
+html[dir="rtl"] .dashboard-sidebar {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  border-inline-end: none;
+  border-inline-start: 1px solid var(--color-border);
+}
+
+html[dir="rtl"] .dashboard-main {
+  margin-inline-start: 0;
+  margin-inline-end: var(--sidebar-width);
+}
+
+html[dir="rtl"] .dashboard-topbar {
+  inset-inline-start: 0;
+  inset-inline-end: var(--sidebar-width);
+}
+
+/* --- Dashboard Info Grid --- */
+.dash-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-block: 8px;
+}
+
+/* --- Dashboard Responsive Breakpoints --- */
+@media (max-width: 1024px) {
+  .dashboard-sidebar {
+    transform: translateX(-100%);
+  }
+
+  html[dir="rtl"] .dashboard-sidebar {
+    transform: translateX(100%);
+  }
+
+  .dashboard-sidebar.active {
+    transform: translateX(0);
+  }
+
+  .dashboard-main {
+    margin-inline-start: 0 !important;
+    margin-inline-end: 0 !important;
+  }
+
+  .dashboard-topbar {
+    inset-inline-start: 0 !important;
+    inset-inline-end: 0 !important;
+  }
+
+  .dash-hamburger {
+    display: block;
+  }
+
+  .kpi-grid, .dash-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-topbar {
+    padding-inline: 12px;
+  }
+
+  .topbar-left {
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .topbar-title {
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-actions {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 0.8rem;
+  }
+
+  .btn-icon.dash-theme-btn {
+    font-size: 1rem;
+  }
+
+  .rider-profile-badge {
+    padding-inline-start: 8px;
+    gap: 8px;
+  }
+
+  .rider-profile-badge img,
+  .avatar-img {
+    width: 36px;
+    height: 36px;
+    max-width: 36px;
+    max-height: 36px;
+  }
+
+  .dashboard-content {
+    padding: 16px 12px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .kpi-grid, .measurement-compare-grid, .dash-info-grid, .grid-2, .grid-3, .grid-4, .grid-5 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .grid-3 > *:nth-child(3):last-child {
+    grid-column: span 1 !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+
+  /* Center mobile overview summary cards */
+  .kpi-card {
+    text-align: center;
+    align-items: center;
+  }
+
+  .rider-info {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .panel-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .panel-header .panel-title {
+    word-break: break-word;
+  }
+
+  .panel-header .btn,
+  .panel-header button {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .panel-header .status-badge {
+    align-self: flex-start;
+  }
+}
+
+/* --- Modal Backdrop System for Dashboard --- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background-color: var(--color-overlay);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 600px;
+  max-height: calc(100vh - 40px);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  overflow-y: auto;
+  position: relative;
+  transform: scale(0.95);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-backdrop.active .modal-card {
+  transform: scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  inset-inline-end: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--color-text-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--color-text);
+  border-color: var(--color-accent);
+}
+

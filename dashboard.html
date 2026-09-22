@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rider Portal Dashboard | Volterra</title>
+  <meta name="description" content="Volterra Rider Performance Platform & Biomechanical Fitting Management Portal.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body>
+
+  <div class="dashboard-app">
+    <!-- Sidebar Navigation -->
+    <aside class="dashboard-sidebar" id="dashSidebar">
+      <a href="index.html" class="sidebar-header" title="Go to Home Page" style="text-decoration: none;">
+        <svg class="logo-svg" style="width: 32px; height: 32px;" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="17" stroke="var(--color-accent)" stroke-width="2.5"/>
+          <line x1="20" y1="3" x2="20" y2="37" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <circle cx="20" cy="20" r="6" fill="var(--color-accent)"/>
+        </svg>
+        <div style="display: flex; flex-direction: column;">
+          <span class="sidebar-brand-name">VOLTERRA</span>
+          <span class="sidebar-brand-tag">RIDER PORTAL</span>
+        </div>
+      </a>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item-link dash-nav-link active" data-view="overview">
+          <span>📊</span> <span>Overview</span>
+        </a>
+        <a href="#" class="nav-item-link dash-nav-link" data-view="appointments">
+          <span>📅</span> <span>My Appointments</span>
+        </a>
+        <a href="#" class="nav-item-link dash-nav-link" data-view="measurements">
+          <span>📐</span> <span>Fit Measurements</span>
+        </a>
+        <a href="#" class="nav-item-link dash-nav-link" data-view="reports">
+          <span>⚡</span> <span>Performance Reports</span>
+        </a>
+        <a href="#" class="nav-item-link dash-nav-link" data-view="followups">
+          <span>🔄</span> <span>Follow-Up Adjustments</span>
+        </a>
+        <a href="#" class="nav-item-link dash-nav-link" data-view="history">
+          <span>⏱️</span> <span>Session History</span>
+        </a>
+        <a href="#" class="nav-item-link dash-nav-link" data-view="payments">
+          <span>💳</span> <span>Payments & Billing</span>
+        </a>
+        <a href="#" class="nav-item-link dash-nav-link" data-view="notifications">
+          <span>🔔</span> <span>Notifications</span>
+        </a>
+        <a href="#" class="nav-item-link dash-nav-link" data-view="profile">
+          <span>👤</span> <span>Rider Profile</span>
+        </a>
+        <a href="#" class="nav-item-link dash-nav-link" data-view="help">
+          <span>❓</span> <span>Help & Support</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="signout-btn" onclick="handleSignOut()">
+          <span>🚪</span> <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-main">
+      <!-- Topbar Header -->
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button class="dash-hamburger" id="dashHamburger" aria-label="Toggle Sidebar">☰</button>
+          <h1 class="topbar-title" id="topbarPageTitle">Overview</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn-icon dash-theme-btn" onclick="toggleDashTheme()" aria-label="Toggle Theme">☀️</button>
+          <button class="btn-icon dash-rtl-btn" onclick="toggleDashRTL()" aria-label="Toggle RTL">RTL</button>
+          
+          <div class="rider-profile-badge">
+            <img src="assets/images/rider-avatar.png" alt="Alex Morgan (Hero Rider)" class="avatar-img">
+            <div class="rider-info">
+              <span class="rider-name">Alex Morgan</span>
+              <span class="rider-id">RIDER ID : VT-2048</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+
+        <!-- 1. OVERVIEW VIEW -->
+        <section class="dashboard-view active" id="view-overview">
+          <div>
+            <h2 style="font-family: var(--font-heading); font-size: 1.75rem; margin-bottom: 4px;">WELCOME BACK, ALEX</h2>
+            <p style="color: var(--color-text-muted); font-size: 0.9375rem;">Here is your latest rider fitting and sports performance laboratory activity.</p>
+          </div>
+
+          <!-- KPI Grid -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-card-label">NEXT APPOINTMENT</span>
+              <span class="kpi-card-value">Sep 25</span>
+              <span class="kpi-card-sub">10:30 AM — Performance Fit</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-card-label">LAST FITTING</span>
+              <span class="kpi-card-value">Sep 12</span>
+              <span class="kpi-card-sub">Performance Fit Protocol</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-card-label">FIT STATUS</span>
+              <span class="kpi-card-value" style="color: var(--color-accent);">UPDATED</span>
+              <span class="kpi-card-sub">All contact points optimized</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-card-label">FOLLOW-UP</span>
+              <span class="kpi-card-value" style="color: #FFB400;">RECOMMENDED</span>
+              <span class="kpi-card-sub">Handlebar reach tweak</span>
+            </div>
+          </div>
+
+          <!-- Upcoming Appointment Banner -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">UPCOMING FITTING SESSION</span>
+              <span class="status-badge status-confirmed">CONFIRMED</span>
+            </div>
+            <div class="dash-info-grid">
+              <div><span style="font-size: 0.75rem; color: var(--color-text-muted);">DATE & TIME</span><div style="font-weight: 600;">Sep 25, 2026 @ 10:30 AM</div></div>
+              <div><span style="font-size: 0.75rem; color: var(--color-text-muted);">SERVICE</span><div style="font-weight: 600;">Performance Fit Review</div></div>
+              <div><span style="font-size: 0.75rem; color: var(--color-text-muted);">TECHNICIAN</span><div style="font-weight: 600;">Marcus Vance (Lead Fitter)</div></div>
+              <div><span style="font-size: 0.75rem; color: var(--color-text-muted);">LOCATION</span><div style="font-weight: 600;">Volterra Lab Studio 1</div></div>
+            </div>
+            <div style="display: flex; gap: 12px; margin-top: 12px;">
+              <button class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;" onclick="openRescheduleModal('APPT-9021')">RESCHEDULE</button>
+              <button class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.85rem;" onclick="openCancelModal('APPT-9021')">CANCEL</button>
+            </div>
+          </div>
+
+          <!-- Fit & Performance Summary Dual Grid -->
+          <div class="measurement-compare-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title">FIT SUMMARY (Sep 12, 2026)</span>
+                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem;" onclick="switchDashView('measurements')">VIEW FULL →</button>
+              </div>
+              <p style="font-size: 0.75rem; color: var(--color-text-muted);">*Sample rider measurements recorded during last lab session.</p>
+              <div class="measurement-row">
+                <div class="measurement-meta"><span>Saddle Height</span><span style="font-weight: 700;">742 mm</span></div>
+                <div class="measurement-track"><div class="measurement-fill" style="width: 88%;"></div></div>
+              </div>
+              <div class="measurement-row">
+                <div class="measurement-meta"><span>Reach to Handlebar</span><span style="font-weight: 700;">535 mm</span></div>
+                <div class="measurement-track"><div class="measurement-fill" style="width: 76%;"></div></div>
+              </div>
+              <div class="measurement-row">
+                <div class="measurement-meta"><span>Handlebar Drop</span><span style="font-weight: 700;">45 mm</span></div>
+                <div class="measurement-track"><div class="measurement-fill" style="width: 60%;"></div></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title">PERFORMANCE METRICS</span>
+                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem;" onclick="switchDashView('reports')">REPORTS →</button>
+              </div>
+              <p style="font-size: 0.75rem; color: var(--color-text-muted);">*Illustrative performance data from ergometer watt test.</p>
+              <div class="measurement-row">
+                <div class="measurement-meta"><span>Average Power Output</span><span style="font-weight: 700; color: var(--color-accent);">245 W</span></div>
+                <div class="measurement-track"><div class="measurement-fill" style="width: 82%;"></div></div>
+              </div>
+              <div class="measurement-row">
+                <div class="measurement-meta"><span>Cadence Smoothness</span><span style="font-weight: 700;">92 rpm</span></div>
+                <div class="measurement-track"><div class="measurement-fill" style="width: 92%;"></div></div>
+              </div>
+              <div class="measurement-row">
+                <div class="measurement-meta"><span>Threshold Heart Rate</span><span style="font-weight: 700;">158 bpm</span></div>
+                <div class="measurement-track"><div class="measurement-fill" style="width: 78%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MY APPOINTMENTS VIEW -->
+        <section class="dashboard-view" id="view-appointments">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">MY APPOINTMENTS</span>
+              <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.8rem;" onclick="openRescheduleModal('NEW')">+ BOOK NEW APPOINTMENT</button>
+            </div>
+
+            <div class="table-responsive">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>DATE & TIME</th>
+                    <th>SERVICE</th>
+                    <th>TECHNICIAN</th>
+                    <th>STATUS</th>
+                    <th>ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Sep 25, 2026 @ 10:30 AM</strong></td>
+                    <td>Performance Fit Review</td>
+                    <td>Marcus Vance</td>
+                    <td><span class="status-badge status-confirmed">CONFIRMED</span></td>
+                    <td>
+                      <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="openRescheduleModal('APPT-9021')">Reschedule</button>
+                      <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.75rem; color: #E54D42;" onclick="openCancelModal('APPT-9021')">Cancel</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>Sep 12, 2026 @ 02:00 PM</td>
+                    <td>Performance Fit Protocol</td>
+                    <td>Marcus Vance</td>
+                    <td><span class="status-badge status-completed">COMPLETED</span></td>
+                    <td><button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="showToast('Viewing appointment summary record.')">View Summary</button></td>
+                  </tr>
+                  <tr>
+                    <td>Jun 04, 2026 @ 11:30 AM</td>
+                    <td>Initial Bike Fit & Gait Test</td>
+                    <td>Dr. Sarah Lin</td>
+                    <td><span class="status-badge status-completed">COMPLETED</span></td>
+                    <td><button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="showToast('Viewing appointment summary record.')">View Summary</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. FIT MEASUREMENTS VIEW -->
+        <section class="dashboard-view" id="view-measurements">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">FIT MEASUREMENTS HISTORY</span>
+              <span style="font-size: 0.8rem; color: var(--color-text-muted);">Compare baseline changes across sessions</span>
+            </div>
+            <p style="font-size: 0.8125rem; color: var(--color-text-muted);">*Sample rider measurements. All values recorded in lab millimeter standards.</p>
+
+            <div class="table-responsive">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>METRIC PARAMETER</th>
+                    <th>SEP 12, 2026</th>
+                    <th>JUN 04, 2026</th>
+                    <th>FEB 18, 2026</th>
+                    <th>CHANGE</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Saddle Height</td>
+                    <td><strong>742 mm</strong></td>
+                    <td>738 mm</td>
+                    <td>735 mm</td>
+                    <td><span style="color: var(--color-accent); font-weight: 600;">+7 mm</span></td>
+                  </tr>
+                  <tr>
+                    <td>Saddle Fore/Aft Setback</td>
+                    <td><strong>68 mm</strong></td>
+                    <td>70 mm</td>
+                    <td>72 mm</td>
+                    <td><span style="color: var(--color-accent); font-weight: 600;">-4 mm</span></td>
+                  </tr>
+                  <tr>
+                    <td>Handlebar Reach</td>
+                    <td><strong>535 mm</strong></td>
+                    <td>540 mm</td>
+                    <td>542 mm</td>
+                    <td><span style="color: var(--color-accent); font-weight: 600;">-7 mm</span></td>
+                  </tr>
+                  <tr>
+                    <td>Handlebar Drop</td>
+                    <td><strong>45 mm</strong></td>
+                    <td>50 mm</td>
+                    <td>55 mm</td>
+                    <td><span style="color: var(--color-accent); font-weight: 600;">-10 mm</span></td>
+                  </tr>
+                  <tr>
+                    <td>Crank Length</td>
+                    <td><strong>170 mm</strong></td>
+                    <td>172.5 mm</td>
+                    <td>172.5 mm</td>
+                    <td><span style="color: var(--color-accent); font-weight: 600;">-2.5 mm</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PERFORMANCE REPORTS VIEW -->
+        <section class="dashboard-view" id="view-reports">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">PERFORMANCE REPORTS</span>
+              <span style="font-size: 0.8rem; color: var(--color-text-muted);">Lab ergometer test analyses</span>
+            </div>
+
+            <div class="grid-3" style="margin-top: 12px;">
+              <div class="panel" style="background-color: var(--color-surface-elevated);">
+                <span class="kpi-card-label">SEP 2026 RIDE ANALYSIS</span>
+                <h3 style="font-size: 1.25rem; margin-block: 6px;">September Ride Analysis</h3>
+                <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 16px;">120 km endurance test profile under simulated road gradients.</p>
+                <button class="btn btn-secondary" style="width: 100%; font-size: 0.8rem;" onclick="openReportModal('September Ride Analysis', 'Sep 12, 2026', '245', '92', '158', '120.4')">VIEW REPORT →</button>
+              </div>
+
+              <div class="panel" style="background-color: var(--color-surface-elevated);">
+                <span class="kpi-card-label">AUG 2026 REVIEW</span>
+                <h3 style="font-size: 1.25rem; margin-block: 6px;">August Performance Review</h3>
+                <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 16px;">High cadence interval sprint evaluation and torque vectoring.</p>
+                <button class="btn btn-secondary" style="width: 100%; font-size: 0.8rem;" onclick="openReportModal('August Performance Review', 'Aug 18, 2026', '260', '98', '165', '45.0')">VIEW REPORT →</button>
+              </div>
+
+              <div class="panel" style="background-color: var(--color-surface-elevated);">
+                <span class="kpi-card-label">JUN 2026 BASELINE</span>
+                <h3 style="font-size: 1.25rem; margin-block: 6px;">June Baseline Test</h3>
+                <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 16px;">Initial physiological VO2 max and pedal stroke smoothness assessment.</p>
+                <button class="btn btn-secondary" style="width: 100%; font-size: 0.8rem;" onclick="openReportModal('June Baseline Test', 'Jun 04, 2026', '220', '85', '152', '60.0')">VIEW REPORT →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. FOLLOW-UP ADJUSTMENTS VIEW -->
+        <section class="dashboard-view" id="view-followups">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">FOLLOW-UP ADJUSTMENTS</span>
+            </div>
+
+            <div class="panel" style="border-color: var(--color-accent); background-color: rgba(184,227,75,0.05);">
+              <span class="eyebrow">RECOMMENDED ADJUSTMENT</span>
+              <h3 style="font-size: 1.35rem; margin-block: 6px;">Handlebar Position Review</h3>
+              <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 16px;">Reason: Review rider posture after recent 500 km riding period to confirm neck and wrist relief.</p>
+              <button class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;" onclick="openRescheduleModal('FOLLOWUP-1')">SCHEDULE FOLLOW-UP →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. SESSION HISTORY VIEW -->
+        <section class="dashboard-view" id="view-history">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">SESSION HISTORY</span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>DATE</th>
+                    <th>SESSION TYPE</th>
+                    <th>TECHNICIAN</th>
+                    <th>NOTES</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Sep 12, 2026</td>
+                    <td>Performance Fit Protocol</td>
+                    <td>Marcus Vance</td>
+                    <td>Cleats rotated 2° outwards; saddle raised 4mm.</td>
+                  </tr>
+                  <tr>
+                    <td>Jun 04, 2026</td>
+                    <td>Initial Fit & Gait Test</td>
+                    <td>Dr. Sarah Lin</td>
+                    <td>Baseline foot pressure map saved; stem lowered 5mm.</td>
+                  </tr>
+                  <tr>
+                    <td>Feb 18, 2026</td>
+                    <td>Bike Setup Review</td>
+                    <td>Marcus Vance</td>
+                    <td>Initial handlebar angle alignment on Volterra R1.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. PAYMENTS VIEW -->
+        <section class="dashboard-view" id="view-payments">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">PAYMENTS & BILLING</span>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 24px;">
+              <div class="panel" style="background-color: var(--color-surface-elevated);">
+                <span class="eyebrow">SAVED PAYMENT METHOD</span>
+                <div style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; margin-block: 8px;">Visa ending in 4821</div>
+                <div style="font-size: 0.85rem; color: var(--color-text-muted);">Expiry: 09/28</div>
+                <p style="font-size: 0.75rem; color: var(--color-accent); margin-top: 12px;">*Demo payment information.</p>
+              </div>
+
+              <div class="panel" style="background-color: var(--color-surface-elevated); justify-content: center;">
+                <button class="btn btn-secondary" onclick="showToast('Payment method update form loaded.')">Update Payment Method</button>
+              </div>
+            </div>
+
+            <h4 style="font-family: var(--font-heading); margin-bottom: 12px;">Billing History</h4>
+            <div class="table-responsive">
+              <table class="dash-table">
+                <thead>
+                  <tr>
+                    <th>DATE</th>
+                    <th>DESCRIPTION</th>
+                    <th>AMOUNT</th>
+                    <th>STATUS</th>
+                    <th>RECEIPT</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Sep 12, 2026</td>
+                    <td>Performance Fit Protocol</td>
+                    <td>$299.00</td>
+                    <td><span class="status-badge status-paid">PAID</span></td>
+                    <td><button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="showToast('Receipt PDF downloaded.')">Download</button></td>
+                  </tr>
+                  <tr>
+                    <td>Jun 04, 2026</td>
+                    <td>Initial Fit & Gait Test</td>
+                    <td>$299.00</td>
+                    <td><span class="status-badge status-paid">PAID</span></td>
+                    <td><button class="btn btn-secondary" style="padding: 4px 10px; font-size: 0.75rem;" onclick="showToast('Receipt PDF downloaded.')">Download</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. NOTIFICATIONS VIEW -->
+        <section class="dashboard-view" id="view-notifications">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">NOTIFICATIONS</span>
+              <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem;" onclick="showToast('All notifications marked as read.'); document.querySelectorAll('.notification-item').forEach(i => i.style.opacity = '0.6');">Mark All Read</button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div class="panel notification-item" style="background-color: var(--color-surface-elevated); flex-direction: row; align-items: center; justify-content: space-between;">
+                <div>
+                  <div style="font-family: var(--font-heading); font-weight: 700;">APPOINTMENT REMINDER</div>
+                  <div style="font-size: 0.875rem; color: var(--color-text-muted);">Your fitting session is scheduled for Sep 25, 2026 at 10:30 AM.</div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.75rem;" onclick="markNotificationRead(this)">Mark Read</button>
+                  <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.75rem; color: #E54D42;" onclick="deleteNotification(this)">Delete</button>
+                </div>
+              </div>
+
+              <div class="panel notification-item" style="background-color: var(--color-surface-elevated); flex-direction: row; align-items: center; justify-content: space-between;">
+                <div>
+                  <div style="font-family: var(--font-heading); font-weight: 700;">FIT REPORT READY</div>
+                  <div style="font-size: 0.875rem; color: var(--color-text-muted);">Your latest rider biomechanics PDF report has been generated.</div>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.75rem;" onclick="markNotificationRead(this)">Mark Read</button>
+                  <button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.75rem; color: #E54D42;" onclick="deleteNotification(this)">Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. RIDER PROFILE VIEW -->
+        <section class="dashboard-view" id="view-profile">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">RIDER PROFILE</span>
+              <button class="btn btn-primary" style="padding: 6px 14px; font-size: 0.8rem;" onclick="showToast('Profile updates saved.')">EDIT PROFILE</button>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <h4 style="font-family: var(--font-heading); margin-bottom: 12px;">Personal Details</h4>
+                <div class="spec-list">
+                  <div class="spec-item"><span>Full Name</span><span>Alex Morgan</span></div>
+                  <div class="spec-item"><span>Email</span><span>rider@example.com</span></div>
+                  <div class="spec-item"><span>Phone</span><span>+1 (555) 019-2834</span></div>
+                  <div class="spec-item"><span>Rider ID</span><span>VT-2048</span></div>
+                </div>
+              </div>
+
+              <div>
+                <h4 style="font-family: var(--font-heading); margin-bottom: 12px;">Machine & Goal Parameters</h4>
+                <div class="spec-list">
+                  <div class="spec-item"><span>Primary Bike</span><span>Volterra R1</span></div>
+                  <div class="spec-item"><span>Riding Style</span><span>Performance / Road</span></div>
+                  <div class="spec-item"><span>Goals</span><span>Comfort & Max Wattage Efficiency</span></div>
+                  <div class="spec-item"><span>Weekly Mileage</span><span>180 km / week</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. HELP & SUPPORT VIEW -->
+        <section class="dashboard-view" id="view-help">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">HELP & SUPPORT</span>
+            </div>
+
+            <div class="faq-list" style="width: 100%; max-width: 100%;">
+              <div class="faq-item">
+                <button class="faq-trigger"><span>How do I book a fitting?</span> <span class="faq-icon">+</span></button>
+                <div class="faq-content"><p>You can book directly from the public website or using the "+ BOOK NEW APPOINTMENT" button in your appointments dashboard tab.</p></div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-trigger"><span>How do I reschedule an appointment?</span> <span class="faq-icon">+</span></button>
+                <div class="faq-content"><p>Click the "Reschedule" button next to any upcoming appointment session to choose a new date and time.</p></div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-trigger"><span>Where can I see my measurements?</span> <span class="faq-icon">+</span></button>
+                <div class="faq-content"><p>Navigate to the "Fit Measurements" tab in the sidebar to view millimeter comparison data across your history.</p></div>
+              </div>
+            </div>
+
+            <div style="margin-top: 24px; text-align: center;">
+              <button class="btn btn-primary" onclick="showToast('Support request ticket created.')">CONTACT SUPPORT →</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Dashboard Reschedule Modal -->
+  <div class="modal-backdrop" id="rescheduleModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeDashModals()">&times;</button>
+      <span class="eyebrow">APPOINTMENT MANAGEMENT</span>
+      <h3 style="font-family: var(--font-heading); font-size: 1.5rem; margin-block: 8px;">RESCHEDULE SESSION</h3>
+      <form onsubmit="confirmReschedule(event)">
+        <div class="form-group">
+          <label class="form-label" for="reschDate">New Preferred Date</label>
+          <input type="date" id="reschDate" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reschTime">New Preferred Time</label>
+          <select id="reschTime" class="form-control" required>
+            <option value="09:00 AM">09:00 AM</option>
+            <option value="11:30 AM">11:30 AM</option>
+            <option value="02:00 PM">02:00 PM</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 12px;">CONFIRM NEW DATE →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard Performance Report Modal -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeDashModals()">&times;</button>
+      <span class="eyebrow" id="reportModalDate">Sep 12, 2026</span>
+      <h3 id="reportModalTitle" style="font-family: var(--font-heading); font-size: 1.5rem; margin-block: 8px;">September Ride Analysis</h3>
+      <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 20px;">*Sample performance data from ergometer testing.</p>
+      
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <div class="panel" style="background-color: var(--color-surface-elevated);">
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">AVG POWER</span>
+          <div id="reportModalPower" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-accent);">245 W</div>
+        </div>
+        <div class="panel" style="background-color: var(--color-surface-elevated);">
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">CADENCE</span>
+          <div id="reportModalCadence" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700;">92 rpm</div>
+        </div>
+        <div class="panel" style="background-color: var(--color-surface-elevated);">
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">HEART RATE</span>
+          <div id="reportModalHR" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700;">158 bpm</div>
+        </div>
+        <div class="panel" style="background-color: var(--color-surface-elevated);">
+          <span style="font-size: 0.75rem; color: var(--color-text-muted);">DISTANCE</span>
+          <div id="reportModalDistance" style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700;">120.4 km</div>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary" style="width: 100%;" onclick="closeDashModals()">CLOSE REPORT</button>
+    </div>
+  </div>
+
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
