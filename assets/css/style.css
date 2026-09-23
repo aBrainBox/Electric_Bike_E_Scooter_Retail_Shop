@@ -401,18 +401,27 @@ h1, h2, h3, h4, h5, h6 {
   gap: 5px;
   width: 40px;
   height: 40px;
-  background: transparent;
-  border: 1px solid rgba(242, 240, 234, 0.2);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   padding: 8px;
+  transition: border-color var(--transition-fast);
 }
 
 .hamburger-btn span {
   display: block;
   width: 100%;
   height: 2px;
-  background-color: #F2F0EA;
+  background-color: var(--color-text);
   transition: all var(--transition-fast);
+}
+
+.hamburger-btn:hover {
+  border-color: var(--color-accent);
+}
+
+.hamburger-btn:hover span {
+  background-color: var(--color-accent);
 }
 
 /* --- Mobile Nav Drawer --- */
@@ -499,9 +508,7 @@ html[dir="rtl"] .drawer-content {
 }
 
 .drawer-link svg {
-  flex-shrink: 0;
-  color: var(--color-text-muted);
-  transition: color var(--transition-fast);
+  display: none;
 }
 
 .drawer-link:hover, .drawer-link.active {
@@ -1003,6 +1010,11 @@ html[dir="rtl"] .drawer-content {
   color: rgba(242, 240, 234, 0.8) !important;
 }
 
+.cta-banner .btn {
+  width: 220px;
+  max-width: 100%;
+}
+
 .cta-banner .btn-secondary {
   color: #F2F0EA !important;
   border-color: rgba(242, 240, 234, 0.35) !important;
@@ -1389,6 +1401,7 @@ html[dir="rtl"] .drawer-content {
 }
 
 .faq-item.active .faq-content {
+  max-height: 500px !important;
   padding-bottom: var(--space-md);
 }
 
@@ -1690,15 +1703,18 @@ html[dir="rtl"] .drawer-content {
 }
 
 .auth-header .brand-logo {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  margin-bottom: 16px;
+  gap: var(--space-sm);
+  margin-bottom: 20px;
 }
 
 .auth-header .brand-text {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: start;
 }
 
 .auth-title {
@@ -2010,7 +2026,17 @@ html[dir="rtl"] .drawer-content {
   }
 }
 
-/* Mobile Devices (375px - 480px) */
+/* Tablet & Mobile Navigation Breakpoint (Up to 1024px) */
+@media (max-width: 1024px) {
+  .nav-menu, .nav-actions .btn-primary, .nav-actions .btn-icon {
+    display: none !important;
+  }
+
+  .hamburger-btn {
+    display: flex !important;
+  }
+}
+
 /* Mobile Devices (320px - 768px) */
 @media (max-width: 768px) {
   :root {
@@ -2443,6 +2469,47 @@ html[dir="rtl"] .nav-link svg {
   align-items: center;
   background: radial-gradient(circle at 50% 0%, var(--color-accent-subtle) 0%, transparent 75%), var(--color-bg);
   border-bottom: 1px solid var(--color-border);
+}
+
+.hero2-container .eyebrow {
+  color: var(--color-eyebrow-text) !important;
+  background-color: var(--color-eyebrow-bg) !important;
+  border-color: var(--color-eyebrow-border) !important;
+}
+
+html:not([data-theme="dark"]) .hero2-container .eyebrow,
+html[data-theme="light"] .hero2-container .eyebrow,
+[data-theme="light"] .hero2-container .eyebrow {
+  color: #386000 !important;
+  background-color: rgba(56, 96, 0, 0.12) !important;
+  border-color: rgba(56, 96, 0, 0.3) !important;
+}
+
+html[data-theme="dark"] .hero2-container .eyebrow,
+[data-theme="dark"] .hero2-container .eyebrow {
+  color: #B8E34B !important;
+  background-color: rgba(184, 227, 75, 0.14) !important;
+  border-color: rgba(184, 227, 75, 0.3) !important;
+}
+
+.hero2-container .hero-title {
+  color: var(--color-text) !important;
+}
+
+.hero2-container .hero-subtitle {
+  color: var(--color-text-muted) !important;
+}
+
+.hero2-container .btn-secondary {
+  color: var(--color-text) !important;
+  border-color: var(--color-border-strong) !important;
+  background-color: transparent !important;
+}
+
+.hero2-container .btn-secondary:hover {
+  border-color: var(--color-accent) !important;
+  color: var(--color-accent) !important;
+  background-color: var(--color-accent-subtle) !important;
 }
 
 .hero2-grid {
@@ -3297,8 +3364,8 @@ html[dir="rtl"] .nav-link svg {
   }
 }
 
-/* Tablet View (641px - 992px): 2 cards per row for Products, Pricing, Methodology, Contact & About Grid-5 */
-@media (min-width: 641px) and (max-width: 992px) {
+/* Tablet View (641px - 1024px): 2 cards per row for Products, Pricing, Methodology, Contact & About Grid-5 */
+@media (min-width: 641px) and (max-width: 1024px) {
   .grid-3,
   .pricing-grid,
   .process-grid,
@@ -3326,6 +3393,20 @@ html[dir="rtl"] .nav-link svg {
   .contact-card {
     width: 100% !important;
     max-width: 100% !important;
+  }
+
+  .pricing-grid {
+    padding-top: 16px !important;
+  }
+
+  .pricing-grid .pricing-card,
+  .pricing-grid .pricing-card.featured {
+    min-height: 540px !important;
+    margin-top: 0 !important;
+  }
+
+  .pricing-grid .pricing-card .pricing-features {
+    min-height: 180px;
   }
 }
 
@@ -5114,6 +5195,15 @@ html[dir="rtl"] .nav-link svg {
   }
   .bio-card-featured {
     grid-column: span 1;
+  }
+}
+
+@media (min-width: 681px) and (max-width: 1024px) {
+  .considerations-grid .consideration-card:nth-child(3) {
+    grid-column: span 2;
+    justify-self: center;
+    width: 100%;
+    max-width: calc(50% - (var(--space-lg) / 2));
   }
 }
 

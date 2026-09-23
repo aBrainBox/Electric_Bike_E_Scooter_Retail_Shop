@@ -686,3 +686,33 @@ html[dir="rtl"] .dashboard-topbar {
   border-color: var(--color-accent);
 }
 
+/* Rider Profile View 2x2 Equal Grid Cards & Heading Alignment */
+#view-profile .grid-2 {
+  align-items: start;
+}
+
+#view-profile h4 {
+  margin-top: 0;
+}
+
+#view-profile .spec-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+#view-profile .spec-item {
+  height: 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+#view-profile .spec-item span:last-child {
+  font-size: 0.9rem;
+  line-height: 1.25;
+}
+

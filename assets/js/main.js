@@ -258,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   // 5. Product Filtering (Products Page)
   // --------------------------------------------------------------------------
-  const filterBtns = document.querySelectorAll('.filter-btn');
+  const filterBtns = document.querySelectorAll('.filter-bar .filter-btn');
   const productCards = document.querySelectorAll('.product-card-item');
 
   if (filterBtns.length > 0) {
@@ -269,8 +269,9 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.classList.add('active');
 
         productCards.forEach(card => {
-          const category = card.getAttribute('data-category');
-          if (filter === 'all' || category === filter) {
+          const category = card.getAttribute('data-category') || '';
+          const categoriesList = category.split(' ');
+          if (filter === 'all' || categoriesList.includes(filter)) {
             card.style.display = 'flex';
           } else {
             card.style.display = 'none';

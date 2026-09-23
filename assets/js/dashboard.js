@@ -188,6 +188,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // --------------------------------------------------------------------------
+  // 7. Help & Support FAQ Accordion Toggle
+  // --------------------------------------------------------------------------
+  const faqTriggers = document.querySelectorAll('.faq-trigger, .faq-question');
+  if (faqTriggers.length > 0) {
+    faqTriggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        if (item) {
+          const isActive = item.classList.contains('active');
+          document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+          if (!isActive) {
+            item.classList.add('active');
+          }
+        }
+      });
+    });
+  }
+
   // Modal Closer Utility
   window.closeDashModals = () => {
     document.querySelectorAll('.modal-backdrop').forEach(modal => {
