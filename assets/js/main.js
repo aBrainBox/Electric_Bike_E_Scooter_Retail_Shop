@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fitting: {
       title: "Precision Bike Fitting",
       desc: "Full biomechanical assessment adjusting saddle height, fore/aft, reach, handlebar drop, and cleat positioning for peak power and comfort.",
-      img: "assets/images/motion-analysis-step.png",
+      img: "assets/images/efit.jpg",
       duration: "90 Minutes",
       outcome: "Rider PDF History",
       highlights: ["Laser Motion Tracking", "Hamstring Flex Angle", "Saddle Pressure Map", "Pedal Axis Alignment"],
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
     performance: {
       title: "Rider Performance Testing",
       desc: "Ergometer power profiling, VO2 max estimation, cadence torque analysis, and aerobic threshold mapping in our performance lab.",
-      img: "assets/images/ergometer-power-lab.png",
+      img: "assets/images/performance-test.jpg",
       duration: "75 Minutes",
       outcome: "Watt & Cadence Matrix",
       highlights: ["FTP Power Curve", "VO2 Max Estimation", "Pedal Stroke Smoothness", "Heart Rate Zones"],
@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
     followup: {
       title: "Post-Mileage Follow-Up Adjustment",
       desc: "30-day post-fit checkup evaluating real-world mileage data, fine-tuning cockpit millimeters, and confirming zero joint pain.",
-      img: "assets/images/bike-fitting.webp",
+      img: "assets/images/fleet-workshop.png",
       duration: "45 Minutes",
       outcome: "Final Calibration Log",
       highlights: ["30-Day Checkup", "Millimeter Fine-Tuning", "Real-World Review", "Component Lock-In"],
@@ -372,7 +372,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fitting: {
       title: "Precision Bike Fitting",
       desc: "Full biomechanical assessment adjusting saddle height, fore/aft, reach, handlebar drop, and cleat positioning for peak power and comfort.",
-      img: "assets/images/motion-analysis-step.png",
+      img: "assets/images/efit.jpg",
       duration: "90 Minutes",
       outcome: "Rider PDF History"
     },
@@ -386,21 +386,21 @@ document.addEventListener('DOMContentLoaded', () => {
     performance: {
       title: "Rider Performance Testing",
       desc: "Ergometer power profiling, VO2 max estimation, cadence torque analysis, and aerobic threshold mapping in our performance lab.",
-      img: "assets/images/bike-fitting.webp",
+      img: "assets/images/performance-test.jpg",
       duration: "75 Minutes",
       outcome: "Watt & Cadence Matrix"
     },
     position: {
       title: "Position Assessment",
       desc: "Aerodynamic drag evaluation and spinal flexibility screening for sport, commuter, and endurance riding postures.",
-      img: "assets/images/motion-analysis-step.png",
+      img: "assets/images/fitting-lab-studio.png",
       duration: "45 Minutes",
       outcome: "Postural Geometry PDF"
     },
     followup: {
       title: "Follow-Up Adjustments",
       desc: "30-day post-fit evaluation fine-tuning components after initial road mileage and rider feedback.",
-      img: "assets/images/bike-fitting.webp",
+      img: "assets/images/fleet-workshop.png",
       duration: "30 Minutes",
       outcome: "Final Calibration Seal"
     }

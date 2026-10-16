@@ -86,7 +86,7 @@ html, body {
   padding-inline: 24px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 4px;
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -103,6 +103,34 @@ html, body {
   font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--color-accent);
+}
+
+.logo-svg {
+  width: 60px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.45));
+}
+
+.logo-accent {
+  stroke: var(--color-accent);
+}
+
+.logo-accent-fill {
+  fill: var(--color-accent);
+}
+
+.logo-primary {
+  stroke: var(--color-text);
+}
+
+.logo-primary-fill {
+  fill: var(--color-text);
+}
+
+.logo-muted {
+  stroke: var(--color-text-muted);
 }
 
 .sidebar-nav {

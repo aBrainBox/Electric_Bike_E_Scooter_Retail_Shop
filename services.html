@@ -20,11 +20,7 @@
   <header class="header">
     <div class="container navbar">
       <a href="index.html" class="brand-logo">
-        <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
-          <circle cx="20" cy="20" r="17" stroke="var(--color-accent)" stroke-width="2.5"/>
-          <line x1="20" y1="3" x2="20" y2="37" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
-          <circle cx="20" cy="20" r="6" fill="var(--color-accent)"/>
-        </svg>
+        <img src="assets/images/electric_bike_logo.svg" alt="Volterra Electric Mobility Logo" class="logo-svg">
         <div class="brand-text">
           <span class="brand-name">VOLTERRA</span>
           <span class="brand-desc">ELECTRIC MOBILITY</span>
@@ -70,11 +66,7 @@
     <div class="drawer-content">
       <div class="drawer-header">
         <a href="index.html" class="brand-logo">
-          <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
-            <circle cx="20" cy="20" r="17" stroke="var(--color-accent)" stroke-width="2.5"/>
-            <line x1="20" y1="3" x2="20" y2="37" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
-            <circle cx="20" cy="20" r="6" fill="var(--color-accent)"/>
-          </svg>
+          <img src="assets/images/electric_bike_logo.svg" alt="Volterra Electric Mobility Logo" class="logo-svg">
           <div class="brand-text">
             <span class="brand-name">VOLTERRA</span>
             <span class="brand-desc">ELECTRIC MOBILITY</span>
@@ -133,7 +125,7 @@
 
   <main>
     <!-- SERVICES SECTION 01 — HERO -->
-    <section class="page-hero">
+    <section class="page-hero services-hero">
       <div class="container text-center">
         <span class="eyebrow">RIDER PERFORMANCE LAB</span>
         <h1 class="section-title">PRECISION FITTING FOR BETTER RIDING.</h1>
@@ -196,7 +188,7 @@
 
           <div class="service-detail-card">
             <div class="service-detail-img-wrapper">
-              <img id="serviceDetailImage" src="assets/images/motion-analysis-step.png" alt="Biomechanical Bike Fitting &amp; Rider Performance Service" class="img-fluid service-detail-img">
+              <img id="serviceDetailImage" src="assets/images/efit.jpg" alt="Biomechanical Bike Fitting &amp; Rider Performance Service" class="img-fluid service-detail-img">
               <div class="service-live-overlay">
                 <span class="pulse-dot"></span>
                 <span>LAB DIAGNOSTIC ACTIVE</span>
@@ -313,7 +305,7 @@
         </div>
 
         <div class="fitting-visual-container">
-          <img src="assets/images/bike-fitting.webp" alt="Rider Measurement Visualization (Bike Fitting)" class="img-fluid">
+          <img src="assets/images/fit1.jpg" alt="Rider Measurement Visualization (Bike Fitting)" class="img-fluid">
           <!-- Illustrative UI Overlay -->
           <div class="measurement-overlay-line" style="top: 25%; left: 15%; width: 60%; height: 2px;"></div>
           <div class="measurement-overlay-line" style="top: 25%; left: 75%; width: 2px; height: 50%;"></div>
@@ -325,22 +317,27 @@
     </section>
 
     <!-- SERVICES SECTION 05 — CTA -->
-    <section class="section section-dark">
-      <div class="container text-center">
-        <div class="take-next-step-card">
-          <span class="eyebrow">TAKE THE NEXT STEP</span>
-          <h2 class="section-title">READY TO GET FITTED &amp; ELEVATE YOUR RIDE?</h2>
-          <p class="section-subtitle">Book your initial baseline consultation or complete performance fitting session today.</p>
-          
-          <div class="take-step-features">
-            <span class="advice-feature-tag"><span>✓</span> 90-Min Precision Calibration</span>
-            <span class="advice-feature-tag"><span>✓</span> PDF Biomechanics Report</span>
-            <span class="advice-feature-tag"><span>✓</span> 30-Day Free Follow-Up</span>
+    <section class="section" style="padding-bottom: var(--space-3xl);">
+      <div class="container">
+        <div class="cta-banner services-cta-banner">
+          <div class="cta-banner-bg">
+            <img src="assets/images/servicelast.png" alt="Volterra Fitting & Performance Lab" class="img-fluid">
           </div>
+          <div class="cta-banner-content">
+            <span class="eyebrow">TAKE THE NEXT STEP</span>
+            <h2 class="section-title" style="margin-block: 16px;">READY TO GET FITTED &amp; ELEVATE YOUR RIDE?</h2>
+            <p style="margin-bottom: var(--space-lg); font-size: 1.1rem;">Book your initial baseline consultation or complete performance fitting session today.</p>
+            
+            <div class="take-step-features" style="margin-bottom: var(--space-xl);">
+              <span class="advice-feature-tag"><span>✓</span> 90-Min Precision Calibration</span>
+              <span class="advice-feature-tag"><span>✓</span> PDF Biomechanics Report</span>
+              <span class="advice-feature-tag"><span>✓</span> 30-Day Free Follow-Up</span>
+            </div>
 
-          <div class="take-step-actions">
-            <button class="btn btn-primary" onclick="openAppointmentModal('Performance Bike Fitting')">BOOK A FITTING SESSION →</button>
-            <a href="pricing.html" class="btn btn-secondary">VIEW PRICING PACKAGES →</a>
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+              <button class="btn btn-primary" onclick="openAppointmentModal('Performance Bike Fitting')">BOOK A FITTING SESSION →</button>
+              <a href="pricing.html" class="btn btn-secondary">VIEW PRICING PACKAGES →</a>
+            </div>
           </div>
         </div>
       </div>
@@ -353,11 +350,7 @@
       <div class="footer-grid">
         <div>
           <a href="index.html" class="brand-logo" style="margin-bottom: 16px; text-decoration: none;">
-            <svg class="logo-svg" viewBox="0 0 40 40" fill="none">
-              <circle cx="20" cy="20" r="17" stroke="var(--color-accent)" stroke-width="2.5"/>
-              <line x1="20" y1="3" x2="20" y2="37" stroke="var(--color-text-muted)" stroke-width="1.5" stroke-dasharray="2 2"/>
-              <circle cx="20" cy="20" r="6" fill="var(--color-accent)"/>
-            </svg>
+            <img src="assets/images/electric_bike_logo.svg" alt="Volterra Electric Mobility Logo" class="logo-svg">
             <div class="brand-text">
               <span class="brand-name">VOLTERRA</span>
               <span class="brand-desc">ELECTRIC MOBILITY</span>
@@ -390,8 +383,7 @@
             <!-- YouTube -->
             <a href="#" class="footer-social-link" aria-label="YouTube">
               <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/>
-                <polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02" fill="currentColor"/>
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.5 12 3.5 12 3.5s-7.505 0-9.377.55a3.016 3.016 0 0 0-2.122 2.136C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.55 9.376.55 9.376.55s7.505 0 9.377-.55a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
               </svg>
             </a>
             <!-- LinkedIn -->
