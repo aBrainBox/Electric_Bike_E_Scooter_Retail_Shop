@@ -51,6 +51,11 @@
   padding: 0;
 }
 
+::selection {
+  background-color: var(--color-accent);
+  color: #111315;
+}
+
 html, body {
   min-height: 100vh;
   font-family: var(--font-body);

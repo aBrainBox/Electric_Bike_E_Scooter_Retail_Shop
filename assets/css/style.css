@@ -108,6 +108,11 @@
   padding: 0;
 }
 
+::selection {
+  background-color: var(--color-accent);
+  color: #111315;
+}
+
 html {
   font-family: var(--font-body);
   font-size: 16px;
@@ -1018,6 +1023,14 @@ html[dir="rtl"] .drawer-content {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.cta-banner .eyebrow {
+  color: #B8E34B !important;
+  background-color: rgba(184, 227, 75, 0.18) !important;
+  border: 1px solid rgba(184, 227, 75, 0.45) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
 }
 
 .cta-banner .section-title {
@@ -5260,11 +5273,13 @@ html[dir="rtl"] .nav-link svg {
   .service-explorer {
     grid-template-columns: 1fr;
   }
+  .considerations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 992px) {
   .process-grid,
-  .considerations-grid,
   .biomechanical-grid {
     grid-template-columns: repeat(2, 1fr);
   }
